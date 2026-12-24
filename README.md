@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/icon.png" width="128" height="128" alt="Volume Link app icon">
+  <img src="docs/icon.png" width="128" height="128" alt="Volume Continuity app icon">
 </p>
 
-<h1 align="center">Volume Link</h1>
+<h1 align="center">Volume Continuity</h1>
 
 <p align="center">
   <b>Every device's volume, from whichever one is in your hand.</b><br>
@@ -22,7 +22,7 @@
   <a href="#limitations">Limitations</a>
 </p>
 
-![Volume Link on an iPad, a Mac and an iPhone, showing the volume of six devices](docs/hero.png)
+![Volume Continuity on an iPad, a Mac and an iPhone, showing the volume of six devices](docs/hero.png)
 
 The film is playing on the Mac across the room. Your phone is in your hand. That's the whole idea.
 
@@ -42,15 +42,15 @@ There's no account and no server. Your devices find each other over your own Wi-
 - Light and dark, large text and VoiceOver labels.
 
 <p align="center">
-  <img src="docs/widgets.png" width="420" alt="The medium and large Volume Link widgets">
+  <img src="docs/widgets.png" width="420" alt="The medium and large Volume Continuity widgets">
 </p>
 
 ## Install
 
 ### Mac only: download
 
-1. Get [Volume Link.dmg](https://github.com/SoggySun/volume-link/releases/latest), open it and drag Volume Link onto the Applications folder.
-2. Open Volume Link from Applications. macOS stops it, because the app isn't checked by Apple: that takes a paid developer account.
+1. Get [Volume Continuity.dmg](https://github.com/SoggySun/volume-continuity/releases/latest), open it and drag Volume Continuity onto the Applications folder.
+2. Open Volume Continuity from Applications. macOS stops it, because the app isn't checked by Apple: that takes a paid developer account.
 3. Go to System Settings › Privacy & Security, scroll down and click Open Anyway. You only do this once for each version.
 
 The download has no widgets on the Mac. Everything else is the same as in a build of your own.
@@ -63,7 +63,7 @@ You need a Mac with macOS 27, [Xcode 27](https://developer.apple.com/xcode/) sig
 
 1. Get the code:
    ```bash
-   git clone https://github.com/SoggySun/volume-link.git && cd volume-link
+   git clone https://github.com/SoggySun/volume-continuity.git && cd volume-continuity
    ```
 2. Put in your own team ID and a name of your own, in place of `YOURTEAMID` and `com.yourname`. Your team ID is in Xcode › Settings › Accounts, or in the certificate named "Apple Development" in Keychain Access (Organizational Unit).
    ```bash
@@ -73,7 +73,7 @@ You need a Mac with macOS 27, [Xcode 27](https://developer.apple.com/xcode/) sig
    ```bash
    ./install.sh
    ```
-4. Open Volume Link on each device and allow it to use the local network.
+4. Open Volume Continuity on each device and allow it to use the local network.
 
 With a free Apple account, the iPhone and iPad copies stop opening after 7 days. Run `./install.sh` again to renew them. They stay paired.
 
@@ -103,22 +103,22 @@ The key your devices share is made on one of them when you first pair. It is kep
 
 ## Limitations
 
-- All devices must be on the same Wi-Fi, with Volume Link running. If you swipe it away in the App Switcher, that device goes quiet until you open the app again.
+- All devices must be on the same Wi-Fi, with Volume Continuity running. If you swipe it away in the App Switcher, that device goes quiet until you open the app again.
 - Some outputs, such as many HDMI displays, have no volume control. They show as "Fixed".
 - It isn't on the App Store. Playing silence to stay awake is unlikely to pass Apple's review.
-- Siri, Shortcuts and the Mac widgets are new and have had little testing. [Reports](https://github.com/SoggySun/volume-link/issues) are welcome.
+- Siri, Shortcuts and the Mac widgets are new and have had little testing. [Reports](https://github.com/SoggySun/volume-continuity/issues) are welcome.
 
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome. Run the tests with:
 
 ```bash
-xcodebuild test -project VolumeLink.xcodeproj -scheme VolumeLink -destination 'platform=macOS'
+xcodebuild test -project VolumeContinuity.xcodeproj -scheme VolumeContinuity -destination 'platform=macOS'
 ```
 
-`./dmg.sh` packs the Mac app as `dist/Volume Link.dmg`.
+`./dmg.sh` packs the Mac app as `dist/Volume Continuity.dmg`.
 
-If Volume Link saves you a walk across the room, a star helps other people find it.
+If Volume Continuity saves you a walk across the room, a star helps other people find it.
 
 ## License
 

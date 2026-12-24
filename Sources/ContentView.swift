@@ -136,9 +136,9 @@ private struct Welcome: View {
         VStack(spacing: 6) {
             Text(model.isBlocked ? "Local Network Is Off" : model.isPaired ? "Looking for Your Devices" : "Pair Your Devices")
                 .font(.title3.weight(.semibold))
-            Text(model.isBlocked ? "Volume Link can’t find your other devices until you allow it to use the local network."
-                 : model.isPaired ? "Open Volume Link on your other devices. They appear here when they’re on the same Wi-Fi."
-                 : "Open Volume Link on another device on the same Wi-Fi, and choose Pair a Device on both.")
+            Text(model.isBlocked ? "Volume Continuity can’t find your other devices until you allow it to use the local network."
+                 : model.isPaired ? "Open Volume Continuity on your other devices. They appear here when they’re on the same Wi\u{2011}Fi."
+                 : "Open Volume Continuity on another device on the same Wi\u{2011}Fi, and choose Pair a Device on both.")
                 .font(.callout).foregroundStyle(.primary.opacity(0.7))
             Group {
                 if model.isBlocked { Button("Open Settings") { openURL(settings) } } else { Button("Pair a Device", action: model.pair) }
@@ -437,7 +437,7 @@ struct ControlPanel: View {
             }
             .buttonStyle(.plain)
             if isAway, let target {
-                Text("Open Volume Link on that \(target.kind.name) to connect it.")
+                Text("Open Volume Continuity on that \(target.kind.name) to connect it.")
                     .font(.subheadline).foregroundStyle(.primary.opacity(0.7))
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .transition(.blurReplace)
@@ -499,7 +499,7 @@ struct OptionsMenu: View {
         Menu {
             Button("Pair a Device…", action: model.pair)
             Toggle("Open at Login", isOn: $opensAtLogin)
-            Button("Quit Volume Link") { NSApp.terminate(nil) }
+            Button("Quit Volume Continuity") { NSApp.terminate(nil) }
         } label: {
             if isMenu { Image(systemName: "ellipsis").modifier(RoundButton()) } else { Image(systemName: "ellipsis") }
         }

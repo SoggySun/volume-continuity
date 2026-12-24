@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct VolumeLinkApp: App {
+struct VolumeContinuityApp: App {
     #if os(macOS)
     @NSApplicationDelegateAdaptor private var delegate: AppDelegate
     #endif
@@ -9,7 +9,7 @@ struct VolumeLinkApp: App {
 
     var body: some Scene {
         #if os(macOS)
-        Window("Volume Link", id: "main") {
+        Window("Volume Continuity", id: "main") {
             ContentView(model: model).frame(minWidth: 360, minHeight: 400)
                 .modifier(GlassBox(outside: AnyShape(.rect)))  // the window cuts its own corners, to match its shadow
                 .ignoresSafeArea()

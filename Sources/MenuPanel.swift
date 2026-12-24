@@ -12,7 +12,7 @@ final class MenuPanel: NSObject, NSWindowDelegate {
 
     init(model: Model) {
         super.init()
-        let image = NSImage(systemSymbolName: "hifispeaker.2.fill", accessibilityDescription: "Volume Link")
+        let image = NSImage(systemSymbolName: "hifispeaker.2.fill", accessibilityDescription: "Volume Continuity")
         item.button?.image = image
         item.button?.target = self
         item.button?.action = #selector(toggle)

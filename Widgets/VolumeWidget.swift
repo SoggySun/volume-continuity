@@ -102,7 +102,7 @@ struct VolumeWidgetView: View {
 
     var body: some View {
         if devices.isEmpty {
-            Text("Open Volume Link to find your devices.")
+            Text("Open Volume Continuity to find your devices.")
                 .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
         } else {
             switch family {

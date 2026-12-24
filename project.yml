@@ -1,5 +1,5 @@
 # Generate the Xcode project with ./install.sh (or: xcodegen generate)
-name: VolumeLink
+name: VolumeContinuity
 options:
   createIntermediateGroups: true
   deploymentTarget:
@@ -9,25 +9,25 @@ settings:
   base:
     SWIFT_VERSION: "6"
     SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
-    MARKETING_VERSION: "1.0"
+    MARKETING_VERSION: "1.1"
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: 2HK6D32628
 targets:
-  VolumeLink:
+  VolumeContinuity:
     type: application
     supportedDestinations: [iOS, macOS]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.tarfee.volumelink
-        PRODUCT_NAME: Volume Link
-        PRODUCT_MODULE_NAME: VolumeLink
+        PRODUCT_NAME: Volume Continuity
+        PRODUCT_MODULE_NAME: VolumeContinuity
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_HARDENED_RUNTIME: "YES"
         CODE_SIGN_ENTITLEMENTS[sdk=iphone*]: Entitlements/iOS.entitlements
         CODE_SIGN_ENTITLEMENTS[sdk=macosx*]: Entitlements/Mac.entitlements
     dependencies:
-      - target: VolumeLinkWidgets
+      - target: VolumeContinuityWidgets
         embed: true
     sources:
       - path: Sources
@@ -38,12 +38,12 @@ targets:
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: Volume Link
+        CFBundleDisplayName: Volume Continuity
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         LSApplicationCategoryType: public.app-category.utilities
         NSBonjourServices: [_volumelink._tcp]
-        NSLocalNetworkUsageDescription: Volume Link finds your other devices on this Wi-Fi so they can change each other’s volume.
+        NSLocalNetworkUsageDescription: Volume Continuity finds your other devices on this Wi-Fi so they can change each other’s volume.
         UIBackgroundModes: [audio]
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
@@ -55,7 +55,7 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-  VolumeLinkWidgets:
+  VolumeContinuityWidgets:
     type: app-extension
     supportedDestinations: [iOS, macOS]
     settings:
@@ -72,12 +72,12 @@ targets:
     info:
       path: Widgets-Info.plist
       properties:
-        CFBundleDisplayName: Volume Link
+        CFBundleDisplayName: Volume Continuity
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
-  VolumeLinkTests:
+  VolumeContinuityTests:
     type: bundle.unit-test
     supportedDestinations: [macOS]
     settings:
@@ -93,9 +93,9 @@ targets:
       - path: Sources/DockIcon.swift
       - path: Sources/Dock.xcassets
 schemes:
-  VolumeLink:
+  VolumeContinuity:
     build:
       targets:
-        VolumeLink: all
+        VolumeContinuity: all
     test:
-      targets: [VolumeLinkTests]
+      targets: [VolumeContinuityTests]

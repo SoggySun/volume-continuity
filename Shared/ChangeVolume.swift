@@ -76,7 +76,7 @@ struct MuteVolume: SetValueIntent, AudioPlaybackIntent {
 }
 
 struct NotConnected: Error, CustomLocalizedStringResourceConvertible {
-    var localizedStringResource: LocalizedStringResource { "That device isn’t connected. Open Volume Link on it and try again." }
+    var localizedStringResource: LocalizedStringResource { "That device isn’t connected. Open Volume Continuity on it and try again." }
 }
 
 nonisolated struct DeviceEntity: AppEntity {

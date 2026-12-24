@@ -16,14 +16,14 @@ enum Installer {
                 andPath: disk.volume.appending(path: "\(home.lastPathComponent)/Contents/MacOS/\(Bundle.main.executableURL!.lastPathComponent)").path)
             else { return }
             guard CommandLine.arguments.contains(justInstalled) || ask(
-                "Volume Link is installed", "You no longer need the installer.", yes: "Move Installer to Trash", no: "Keep")
+                "Volume Continuity is installed", "You no longer need the installer.", yes: "Move Installer to Trash", no: "Keep")
             else { return }
             Task { await remove(disk) }
-        } else if ask("Move Volume Link to your Applications folder?",
+        } else if ask("Move Volume Continuity to your Applications folder?",
                       "It then opens from there, and the installer moves to the Trash.", yes: "Move to Applications", no: "Not Now") {
             do { try install() } catch {
                 let alert = NSAlert(error: error)
-                alert.informativeText = "Drag Volume Link onto the Applications folder instead."
+                alert.informativeText = "Drag Volume Continuity onto the Applications folder instead."
                 alert.runModal()
             }
         }

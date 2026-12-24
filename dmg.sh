@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds the Mac app and packs it as dist/Volume Link.dmg, with a window that shows where to drag it.
+# Builds the Mac app and packs it as dist/Volume Continuity.dmg, with a window that shows where to drag it.
 # It is signed without a certificate, because one from a free Apple account contains your email address.
 # The widgets are left out, because they only work in an app with a certificate.
 # Usage: ./dmg.sh, or ./dmg.sh <app> to pack an app that is already built.
@@ -9,9 +9,9 @@ cd "${0:h}"
 app=${1:-}
 if [[ -z $app ]]; then
   xcodegen generate --quiet
-  xcodebuild -project VolumeLink.xcodeproj -scheme VolumeLink -configuration Release \
+  xcodebuild -project VolumeContinuity.xcodeproj -scheme VolumeContinuity -configuration Release \
     -destination "generic/platform=macOS" -derivedDataPath DerivedData -allowProvisioningUpdates -quiet build
-  app="DerivedData/Build/Products/Release/Volume Link.app"
+  app="DerivedData/Build/Products/Release/Volume Continuity.app"
 fi
 name=${${app:t}%.app}
 volume="/Volumes/$name"
