@@ -56,12 +56,13 @@ final class MenuPanel: NSObject, NSWindowDelegate {
     }
 }
 
-/// The outside of the panel and of the window. The controls inside follow its corners.
+/// The glass behind the panel and the window. The controls inside follow the corners of `shape`.
 struct GlassBox: ViewModifier {
-    private let shape = RoundedRectangle(cornerRadius: 38, style: .continuous)
+    private static let shape = RoundedRectangle(cornerRadius: 38, style: .continuous)
+    var outside = AnyShape(shape)
 
     func body(content: Content) -> some View {
-        content.containerShape(shape).glassEffect(.regular, in: shape)
+        content.containerShape(Self.shape).glassEffect(.regular, in: outside)
     }
 }
 

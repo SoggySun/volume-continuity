@@ -1,14 +1,83 @@
 {
-  "fill" : { "solid" : "srgb:0.82000,0.82000,0.82000,1.00000" },
-  "groups" : [
+  "fill": {
+    "linear-gradient": [
+      "srgb:0.08627,0.14510,0.30980,1.00000",
+      "srgb:0.01961,0.03137,0.07451,1.00000"
+    ],
+    "orientation": {
+      "start": {
+        "x": 0.5,
+        "y": 0
+      },
+      "stop": {
+        "x": 0.5,
+        "y": 1
+      }
+    }
+  },
+  "groups": [
     {
-      "layers" : [
-        { "glass" : false, "image-name" : "phone.svg", "name" : "phone" },
-        { "glass" : false, "image-name" : "laptop.svg", "name" : "laptop" }
+      "layers": [
+        {
+          "image-name": "island.svg",
+          "name": "island",
+          "glass": false
+        },
+        {
+          "image-name": "light.svg",
+          "name": "light",
+          "glass": true
+        }
       ],
-      "shadow" : { "kind" : "neutral", "opacity" : 0.3 },
-      "translucency" : { "enabled" : false, "value" : 0.4 }
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      },
+      "specular": true
+    },
+    {
+      "layers": [
+        {
+          "image-name": "phone.svg",
+          "name": "phone",
+          "glass": true,
+          "opacity": 0.45
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.5
+      },
+      "specular": true
+    },
+    {
+      "layers": [
+        {
+          "image-name": "water.svg",
+          "name": "water",
+          "glass": false
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      },
+      "specular": true
     }
   ],
-  "supported-platforms" : { "squares" : "shared" }
+  "supported-platforms": {
+    "squares": "shared"
+  }
 }

@@ -20,6 +20,7 @@ build macOS
 osascript -e 'quit app id "app.tarfee.volumelink"' 2>/dev/null || true
 for _ in {1..50}; do pgrep -xq "Volume Link" || break; sleep 0.1; done
 ditto "DerivedData/Build/Products/Release/Volume Link.app" "/Applications/Volume Link.app"
+touch "/Applications/Volume Link.app"  # a new date makes Finder draw a changed icon
 open "/Applications/Volume Link.app"
 print "Installed on this Mac"
 

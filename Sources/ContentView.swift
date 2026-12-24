@@ -12,7 +12,7 @@ struct ContentView: View {
     @ScaledMetric(relativeTo: .footnote) private var label = 44.0
     #if os(macOS)
     private let isWide = false
-    private let clip = ConcentricRectangle()
+    private var clip: AnyShape { isMenu ? AnyShape(ConcentricRectangle()) : AnyShape(.rect) }  // macOS cuts the corners of the window
     private let isFlat = false
     private var top: Double { isMenu ? 20 : 52 }  // below the title bar
     #else

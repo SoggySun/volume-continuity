@@ -1,0 +1,24 @@
+{
+  "images": [
+    {
+      "idiom": "mac",
+      "scale": "2x",
+      "filename": "Default.png"
+    },
+    {
+      "idiom": "mac",
+      "scale": "2x",
+      "filename": "Dark.png",
+      "appearances": [
+        {
+          "appearance": "luminosity",
+          "value": "dark"
+        }
+      ]
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

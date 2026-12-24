@@ -89,6 +89,8 @@ targets:
       - path: Sources/Link.swift
       - path: Shared/Shelf.swift
       - path: Shared/Device.swift
+      - path: Sources/DockIcon.swift
+      - path: Sources/Dock.xcassets
 schemes:
   VolumeLink:
     build:

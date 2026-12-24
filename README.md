@@ -33,6 +33,7 @@ There's no account and no server. Your devices find each other over your own Wi-
 - **Each device is drawn as itself.** The screen fills up as the volume rises. Drag up or down on it to change the volume.
 - **All Devices** moves everything together and keeps the balance between them, even after going to silence and back.
 - **On the Mac,** a glass panel in the menu bar. Point at a device and slide two fingers on the trackpad to change its volume.
+- **The Dock icon** on the Mac fills up with the Mac's volume.
 - **Widgets** in three sizes for the Home Screen and desktop, with buttons that work without opening the app.
 - **Control Center** has a Mute control for one device or all of them.
 - **Shortcuts and Siri** can set the volume, mute and unmute.
@@ -64,6 +65,8 @@ You need a Mac with macOS 27, [Xcode 27](https://developer.apple.com/xcode/) sig
    ```
 4. Open Volume Link once on each device and allow it to use the local network.
 
+To put the app on another Mac of yours, run `./dmg.sh`. It makes `dist/Volume Link.dmg`, which moves the app to Applications and then clears itself away.
+
 With a free Apple account, the iPhone and iPad copies stop opening after 7 days. Run `./install.sh` again to renew them.
 
 ## How it works
@@ -80,7 +83,7 @@ The code is about 2,000 lines of Swift with no third-party packages. Start with 
 
 Nothing leaves your network, and nothing is collected. The app sends each device's name, type and volume to your other devices, and that's all.
 
-`install.sh` writes your key to `Sources/PairingKey.swift`, which git ignores. The built app contains the key too, so don't pass your build on to others.
+`install.sh` writes your key to `Sources/PairingKey.swift`, which git ignores. The built app and the disk image contain the key too, so don't pass them on to others.
 
 ## Limitations
 

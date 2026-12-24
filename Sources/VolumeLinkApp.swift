@@ -11,7 +11,7 @@ struct VolumeLinkApp: App {
         #if os(macOS)
         Window("Volume Link", id: "main") {
             ContentView(model: model).frame(minWidth: 360, minHeight: 400)
-                .modifier(GlassBox())
+                .modifier(GlassBox(outside: AnyShape(.rect)))  // the window cuts its own corners, to match its shadow
                 .ignoresSafeArea()
                 .containerBackground(.clear, for: .window)
                 .toolbar {
@@ -62,13 +62,14 @@ struct VolumeCommands: Commands {
 #if os(macOS)
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private(set) var menuPanel: MenuPanel?
+    private let dockIcon = DockIcon()
+
+    func applicationWillFinishLaunching(_ notification: Notification) { Installer.run() }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         menuPanel = MenuPanel(model: .shared)
-        // The window's own corners are tighter than those of the glass drawn in it.
-        for window in NSApp.windows where window.identifier?.rawValue == "main" {
-            window.isOpaque = false
-            window.backgroundColor = .clear
+        Task {
+            for await level in Observations({ Model.shared.devices[0].level }) { dockIcon.level = level }  // this Mac is always first
         }
         // Opened by the system at login: stay in the menu bar instead of showing a window.
         let event = NSAppleEventManager.shared().currentAppleEvent
