@@ -1,0 +1,14 @@
+{
+  "fill" : { "solid" : "srgb:0.82000,0.82000,0.82000,1.00000" },
+  "groups" : [
+    {
+      "layers" : [
+        { "glass" : false, "image-name" : "phone.svg", "name" : "phone" },
+        { "glass" : false, "image-name" : "laptop.svg", "name" : "laptop" }
+      ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.3 },
+      "translucency" : { "enabled" : false, "value" : 0.4 }
+    }
+  ],
+  "supported-platforms" : { "squares" : "shared" }
+}
