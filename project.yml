@@ -87,6 +87,7 @@ targets:
     sources:
       - path: Tests
       - path: Sources/Link.swift
+      - path: Sources/Pairing.swift
       - path: Shared/Shelf.swift
       - path: Shared/Device.swift
       - path: Sources/DockIcon.swift

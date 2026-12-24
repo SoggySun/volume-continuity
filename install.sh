@@ -4,11 +4,6 @@
 set -eu
 cd "${0:h}"
 
-# shortcut: every copy built here shares one key, so only these builds can talk to each other.
-# Add a pairing screen before giving the app to anyone else.
-if [[ ! -f Sources/PairingKey.swift ]]; then
-  print "import Foundation\n\nlet pairingKey = Data(base64Encoded: \"$(openssl rand -base64 32)\")!" > Sources/PairingKey.swift
-fi
 xcodegen generate --quiet
 
 build() {

@@ -1,13 +1,13 @@
 #!/bin/zsh
 # Builds the Mac app and packs it as dist/Volume Link.dmg, with a window that shows where to drag it.
-# The app in it contains your pairing key: give it only to people who may control your devices.
+# It is signed without a certificate, because one from a free Apple account contains your email address.
+# The widgets are left out, because they only work in an app with a certificate.
 # Usage: ./dmg.sh, or ./dmg.sh <app> to pack an app that is already built.
 set -eu
 cd "${0:h}"
 
 app=${1:-}
 if [[ -z $app ]]; then
-  [[ -f Sources/PairingKey.swift ]] || { print "Run ./install.sh first: it makes your pairing key."; exit 1 }
   xcodegen generate --quiet
   xcodebuild -project VolumeLink.xcodeproj -scheme VolumeLink -configuration Release \
     -destination "generic/platform=macOS" -derivedDataPath DerivedData -allowProvisioningUpdates -quiet build
@@ -21,6 +21,9 @@ work=$(mktemp -d)
 trap 'rm -r "$work"' EXIT
 mkdir -p "$work/disk/.background" dist
 ditto "$app" "$work/disk/$name.app"
+rm -r "$work/disk/$name.app/Contents/PlugIns"
+strip -S -x "$work/disk/$name.app/Contents/MacOS/$name" 2>/dev/null  # debug records hold the paths of your folders
+codesign --force --sign - --options runtime "$work/disk/$name.app" 2>/dev/null
 ln -s /Applications "$work/disk/Applications"
 sips -s format png Installer/background.svg --out "$work/1.png" >/dev/null
 sed 's/width="640" height="400"/width="1280" height="800"/' Installer/background.svg > "$work/2.svg"

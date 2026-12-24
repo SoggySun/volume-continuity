@@ -16,7 +16,7 @@ struct VolumeLinkApp: App {
                 .containerBackground(.clear, for: .window)
                 .toolbar {
                     ToolbarSpacer(.flexible)
-                    ToolbarItem { OptionsMenu() }
+                    ToolbarItem { OptionsMenu(model: model) }
                 }
         }
         .defaultSize(width: 460, height: 520)

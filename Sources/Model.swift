@@ -10,13 +10,18 @@ final class Model {
     let volume = SystemVolume()
     /// The device the panel and the menu commands control; nil means all of them.
     var selected: String?
+    /// Set while this device is waiting to be paired.
+    private(set) var pairing: Pairing?
+    private(set) var isPaired: Bool
     private let link: Link
     private let id: String
     private let name: String
     private let kind: DeviceKind
     private var level: Double?
     /// Every other device seen so far, so one that is away keeps its place.
-    private var known: [Device]
+    private var known: [Device] {
+        didSet { UserDefaults.standard.set(try? JSONEncoder().encode(known), forKey: "known") }
+    }
     /// What to go back to when a device is turned up from silence.
     @ObservationIgnored private var beforeMute: [String: Double] = [:]
     @ObservationIgnored private let launch = Date.now
@@ -32,9 +37,12 @@ final class Model {
         let defaults = UserDefaults.standard
         id = defaults.string(forKey: "id") ?? UUID().uuidString
         defaults.set(id, forKey: "id")
-        known = defaults.data(forKey: "known").flatMap { try? JSONDecoder().decode([Device].self, from: $0) } ?? []
+        let key = PairingKey.saved
+        isPaired = key != nil
+        // Without the key, devices from before can no longer be reached.
+        known = key == nil ? [] : defaults.data(forKey: "known").flatMap { try? JSONDecoder().decode([Device].self, from: $0) } ?? []
 
-        link = Link(id: id, name: name, kind: kind, key: pairingKey, local: volume)
+        link = Link(id: id, name: name, kind: kind, key: key ?? PairingKey.random(), local: volume)
         level = volume.level
         let broadcast = volume.onChange
         volume.onChange = { [weak self] in
@@ -67,15 +75,47 @@ final class Model {
 
     func forget(_ device: String) {
         known.removeAll { $0.id == device }
-        UserDefaults.standard.set(try? JSONEncoder().encode(known), forKey: "known")
         if selected == device { selected = nil }
+    }
+
+    func pair() {
+        let pairing = Pairing(offer: Offer(key: link.key, isShared: isPaired)) { [weak self] key in
+            PairingKey.save(key)
+            self?.isPaired = true
+            self?.use(key)
+        }
+        self.pairing = pairing
+        pairing.start()
+        Task {
+            try? await Task.sleep(for: .seconds(600))
+            if self.pairing === pairing { stopPairing() }  // forgotten, with the code still on the screen
+        }
+    }
+
+    func stopPairing() {
+        pairing?.stop()
+        pairing = nil
+    }
+
+    func unpair() {
+        stopPairing()
+        PairingKey.delete()
+        isPaired = false
+        use(PairingKey.random())
+    }
+
+    private func use(_ key: Data) {
+        pairing = nil
+        guard key != link.key else { return }
+        selected = nil
+        known = []
+        link.use(key)
     }
 
     private func remember(_ devices: [Device]) {
         let others = Array(devices.dropFirst())
         guard others != known else { return }
         known = others
-        UserDefaults.standard.set(try? JSONEncoder().encode(others), forKey: "known")
     }
 
     /// Call before levels start to move, so silence can be undone.

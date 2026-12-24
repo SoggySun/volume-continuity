@@ -35,25 +35,29 @@ struct ContentView: View {
         // An iPhone on its side has no height to spare, so the panel moves beside the devices.
         let layout = isFlat ? AnyLayout(HStackLayout(spacing: 24)) : AnyLayout(VStackLayout(spacing: 12))
         layout {
-            // Names stop growing where they would push the devices out; the panel shows the chosen one at full size.
-            Shelf(sizes: places.map(\.kind.size), label: min(label, 64)) {
-                ForEach(places) { place in
-                    if let device = place.device {
-                        DeviceVolume(model: model, device: device, isSelected: target == nil ? nil : target?.id == device.id)
-                            .transition(.scale(0.8, anchor: .bottom).combined(with: .opacity))
-                    } else {
-                        Awaited(kind: place.kind).padding(.bottom, min(label, 64)).transition(.opacity)
+            if let pairing = model.pairing {
+                PairingView(model: model, pairing: pairing).transition(.opacity)
+            } else {
+                // Names stop growing where they would push the devices out; the panel shows the chosen one at full size.
+                Shelf(sizes: places.map(\.kind.size), label: min(label, 64)) {
+                    ForEach(places) { place in
+                        if let device = place.device {
+                            DeviceVolume(model: model, device: device, isSelected: target == nil ? nil : target?.id == device.id)
+                                .transition(.scale(0.8, anchor: .bottom).combined(with: .opacity))
+                        } else {
+                            Awaited(kind: place.kind).padding(.bottom, min(label, 64)).transition(.opacity)
+                        }
                     }
                 }
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                VStack(spacing: 12) {
+                    if isAlone { Welcome(model: model) }
+                    // Alone, this device is all there is to control.
+                    ControlPanel(model: model, devices: devices, target: isAlone ? devices[0] : target, isMenu: isMenu)
+                        .padding(.bottom, isWide || isFlat ? 12 : 0)
+                }
+                .frame(maxWidth: isFlat ? 320 : nil)
             }
-            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-            VStack(spacing: 12) {
-                if isAlone { Welcome(isBlocked: model.isBlocked) }
-                // Alone, this device is all there is to control.
-                ControlPanel(model: model, devices: devices, target: isAlone ? devices[0] : target, isMenu: isMenu)
-                    .padding(.bottom, isWide || isFlat ? 12 : 0)
-            }
-            .frame(maxWidth: isFlat ? 320 : nil)
         }
         .padding([.horizontal, .bottom], 12).padding(.top, top)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -67,6 +71,7 @@ struct ContentView: View {
         }
         .animation(.smooth, value: devices.map(\.id))
         .animation(.smooth(duration: 0.4), value: model.selected)
+        .animation(.smooth, value: model.pairing == nil)
     }
 }
 
@@ -118,7 +123,7 @@ private struct Awaited: View {
 }
 
 private struct Welcome: View {
-    let isBlocked: Bool
+    let model: Model
     @Environment(\.openURL) private var openURL
 
     #if os(macOS)
@@ -129,13 +134,16 @@ private struct Welcome: View {
 
     var body: some View {
         VStack(spacing: 6) {
-            Text(isBlocked ? "Local Network Is Off" : "Looking for Your Devices").font(.title3.weight(.semibold))
-            Text(isBlocked ? "Volume Link can’t find your other devices until you allow it to use the local network."
-                           : "Open Volume Link on your other devices. They appear here when they’re on the same Wi-Fi.")
+            Text(model.isBlocked ? "Local Network Is Off" : model.isPaired ? "Looking for Your Devices" : "Pair Your Devices")
+                .font(.title3.weight(.semibold))
+            Text(model.isBlocked ? "Volume Link can’t find your other devices until you allow it to use the local network."
+                 : model.isPaired ? "Open Volume Link on your other devices. They appear here when they’re on the same Wi-Fi."
+                 : "Open Volume Link on another device on the same Wi-Fi, and choose Pair a Device on both.")
                 .font(.callout).foregroundStyle(.primary.opacity(0.7))
-            if isBlocked {
-                Button("Open Settings") { openURL(settings) }.buttonStyle(.glass).padding(.top, 6)
+            Group {
+                if model.isBlocked { Button("Open Settings") { openURL(settings) } } else { Button("Pair a Device", action: model.pair) }
             }
+            .buttonStyle(.glass).padding(.top, 6)
         }
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)
@@ -418,7 +426,13 @@ struct ControlPanel: View {
                 }
                 #if os(macOS)
                 // One of the two, or the name does not fit.
-                if isMenu, model.selected == nil { OptionsMenu(isMenu: true).menuStyle(.button).fixedSize().transition(.blurReplace) }
+                if isMenu, model.selected == nil { OptionsMenu(model: model, isMenu: true).menuStyle(.button).fixedSize().transition(.blurReplace) }
+                #else
+                if model.selected == nil, devices.count > 1 {
+                    Button(action: model.pair) { Image(systemName: "plus").modifier(RoundButton()) }
+                        .accessibilityLabel("Pair a Device")
+                        .transition(.blurReplace)
+                }
                 #endif
             }
             .buttonStyle(.plain)
@@ -476,12 +490,14 @@ struct ControlPanel: View {
 
 #if os(macOS)
 struct OptionsMenu: View {
+    let model: Model
     /// Next to the round buttons of the panel, not in a toolbar.
     var isMenu = false
     @State private var opensAtLogin = SMAppService.mainApp.status == .enabled
 
     var body: some View {
         Menu {
+            Button("Pair a Device…", action: model.pair)
             Toggle("Open at Login", isOn: $opensAtLogin)
             Button("Quit Volume Link") { NSApp.terminate(nil) }
         } label: {

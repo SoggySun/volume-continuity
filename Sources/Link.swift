@@ -36,12 +36,12 @@ final class Link {
     @ObservationIgnored private let id: String
     @ObservationIgnored private let name: String
     @ObservationIgnored private let kind: DeviceKind
-    @ObservationIgnored private let key: Data
+    @ObservationIgnored private(set) var key: Data
     @ObservationIgnored private var listener: NWListener?
     @ObservationIgnored private var browser: NWBrowser?
     @ObservationIgnored private var controllers: [NWConnection] = []
 
-    private static let service = "_volumelink._tcp"
+    static let service = "_volumelink._tcp"
 
     init(id: String, name: String, kind: DeviceKind, key: Data, local: any VolumeSource) {
         self.id = id
@@ -50,6 +50,15 @@ final class Link {
         self.key = key
         self.local = local
         local.onChange = { [weak self] in self?.broadcast() }
+    }
+
+    /// Lets go of every device and looks for those with the new key.
+    func use(_ key: Data) {
+        self.key = key
+        remotes.forEach { $0.disconnect() }
+        remotes = []
+        listen()
+        browse()
     }
 
     // MARK: Being controlled
@@ -136,7 +145,7 @@ final class Link {
     private func update(_ results: Set<NWBrowser.Result>) {
         var found: [String: NWEndpoint] = [:]
         for result in results {
-            if case .service(let name, _, _, _) = result.endpoint, name != id { found[name] = result.endpoint }
+            if case .service(let name, _, _, _) = result.endpoint, name != id, !Pairing.isName(name) { found[name] = result.endpoint }
         }
         for remote in remotes where found[remote.id] == nil { remote.disconnect() }
         remotes.removeAll { found[$0.id] == nil }
@@ -149,7 +158,8 @@ final class Link {
     // MARK: Transport
 
     /// TLS with a pre-shared key: a device without the key can neither connect nor read the traffic.
-    private static func parameters(key: Data) -> NWParameters {
+    /// While pairing, a one-time key exchange comes on top, so a recording stays unreadable even to someone who learns the code.
+    static func parameters(key: Data, isPairing: Bool = false) -> NWParameters {
         let tls = NWProtocolTLS.Options()
         let secret = key.withUnsafeBytes { DispatchData(bytes: $0) }
         let identity = Data("VolumeLink".utf8).withUnsafeBytes { DispatchData(bytes: $0) }
@@ -157,7 +167,7 @@ final class Link {
             tls.securityProtocolOptions, secret as __DispatchData, identity as __DispatchData)
         sec_protocol_options_append_tls_ciphersuite(
             tls.securityProtocolOptions,
-            tls_ciphersuite_t(rawValue: UInt16(TLS_PSK_WITH_AES_128_GCM_SHA256))!)
+            tls_ciphersuite_t(rawValue: UInt16(isPairing ? TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256 : TLS_PSK_WITH_AES_128_GCM_SHA256))!)
 
         // A resumed session would skip the key check.
         sec_protocol_options_set_tls_resumption_enabled(tls.securityProtocolOptions, false)
