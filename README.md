@@ -73,7 +73,7 @@ You need a Mac with macOS 27, [Xcode 27](https://developer.apple.com/xcode/) sig
    ```bash
    ./install.sh
    ```
-4. Open Volume Continuity on each device and allow it to use the local network.
+4. Open Volume Continuity on each device and allow it to use the local network. On iPhone and iPad, its icon is called Continuity.
 
 With a free Apple account, the iPhone and iPad copies stop opening after 7 days. Run `./install.sh` again to renew them. They stay paired.
 

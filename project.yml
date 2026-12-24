@@ -13,6 +13,8 @@ settings:
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: 2HK6D32628
+    DISPLAY_NAME: Volume Continuity
+    DISPLAY_NAME[sdk=iphone*]: Continuity  # the full name is cut off under the icon
 targets:
   VolumeContinuity:
     type: application
@@ -38,7 +40,7 @@ targets:
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: Volume Continuity
+        CFBundleDisplayName: $(DISPLAY_NAME)
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         LSApplicationCategoryType: public.app-category.utilities
@@ -72,7 +74,7 @@ targets:
     info:
       path: Widgets-Info.plist
       properties:
-        CFBundleDisplayName: Volume Continuity
+        CFBundleDisplayName: $(DISPLAY_NAME)
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         NSExtension:
