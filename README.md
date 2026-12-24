@@ -33,7 +33,7 @@ There's no account and no server. Your devices find each other over your own Wi-
 - **Each device is drawn as itself.** The screen fills up as the volume rises. Drag up or down on it to change the volume.
 - **All Devices** moves everything together and keeps the balance between them, even after going to silence and back.
 - **On the Mac,** a glass panel in the menu bar. Point at a device and slide two fingers on the trackpad to change its volume.
-- **The Dock icon** on the Mac fills up with the Mac's volume.
+- **The Dock icon** on the Mac fills up with the Mac's volume. Close the window and it goes away, while the app stays in the menu bar.
 - **Widgets** in three sizes for the Home Screen and desktop, with buttons that work without opening the app.
 - **Control Center** has a Mute control for one device or all of them.
 - **Shortcuts and Siri** can set the volume, mute and unmute.

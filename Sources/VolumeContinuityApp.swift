@@ -18,6 +18,12 @@ struct VolumeContinuityApp: App {
                     ToolbarSpacer(.flexible)
                     ToolbarItem { OptionsMenu(model: model) }
                 }
+                // Without its window, the app is only in the menu bar.
+                .onAppear {
+                    NSApp.setActivationPolicy(.regular)
+                    NSApp.activate()
+                }
+                .onDisappear { NSApp.setActivationPolicy(.accessory) }
         }
         .defaultSize(width: 460, height: 520)
         .windowStyle(.hiddenTitleBar)

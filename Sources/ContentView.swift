@@ -497,6 +497,10 @@ struct OptionsMenu: View {
 
     var body: some View {
         Menu {
+            if isMenu {
+                // The same as opening the app again from Finder, which brings its window back.
+                Button("Open Window") { NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: .init()) }
+            }
             Button("Pair a Device…", action: model.pair)
             Toggle("Open at Login", isOn: $opensAtLogin)
             Button("Quit Volume Continuity") { NSApp.terminate(nil) }
